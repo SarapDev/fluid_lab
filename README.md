@@ -9,8 +9,9 @@ to the airflow inside a computer case.
 `Rust` · `wgpu` · `WGSL` · `Lattice Boltzmann Method`
 
 > **Project status:** M0 is complete. On Apple M3 Pro the GPU computed integer
-> squares and matched the CPU reference for up to one million elements. M1 begins
-> with a single D2Q9 cell on the CPU.
+> squares and matched the CPU reference for up to one million elements. In M1,
+> the CPU code initializes a D2Q9 grid at uniform density and velocity. The
+> next step is to recover density and velocity from a cell's nine populations.
 
 ## Motivation
 
@@ -90,7 +91,9 @@ LBM for heat transfer.
 
 ### Phase 1 — CPU Reference Solver
 
-- [ ] Implement the D2Q9 lattice, equilibrium, collision, and streaming.
+- [x] Define the D2Q9 directions and weights and initialize a 2D lattice at equilibrium.
+- [ ] Recover density and velocity from a cell's populations.
+- [ ] Implement BGK collision and streaming.
 - [ ] Verify mass and momentum conservation in a periodic domain.
 - [ ] Implement wall boundaries and validate Poiseuille flow.
 - [ ] Simulate flow around a cylinder and observe vortex shedding.
